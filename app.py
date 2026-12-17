@@ -37,7 +37,7 @@ class Shop(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     shop_name = db.Column(db.String(150), nullable=False)
     owner_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
-    from flask import session
+   
 
 def login_required():
     return "user_id" in session
