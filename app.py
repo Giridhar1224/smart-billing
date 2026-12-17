@@ -3,6 +3,8 @@ from flask_sqlalchemy import SQLAlchemy
 from invoice import generate_invoice
 import os
 import sys
+import flask import session, flash
+from werkzeug.security import generate_password_hash,check_password_hash
 if getattr(sys, 'frozen', False):
     BASE_DIR = os.path.dirname(sys.executable)
 else:
@@ -22,13 +24,19 @@ class Product(db.Model):
     name = db.Column(db.String(100), nullable=False)
     price = db.Column(db.Float, nullable=False)
     stock = db.Column(db.Integer, nullable=False)
+    shop_id = db.Column(db.Integer, db.ForeignKey("shop.id"), nullable=True)
 class User(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     username = db.Column(db.String(100), nullable=False)
     email = db.Column(db.String(120), unique=True, nullable=False)
     password = db.Column(db.String(200), nullable=False)
+    role = db.Column(db.String(20), default="owner")
+    shop_id = db.Column(db.Integer, db.ForeignKey("shop.id"), nullable=True)
 
-
+class Shop(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    shop_name = db.Column(db.String(150), nullable=False)
+    owner_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
 @app.route("/")
 def dashboard():
     products = Product.query.all()
