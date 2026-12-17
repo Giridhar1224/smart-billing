@@ -174,6 +174,7 @@ def generate_invoice_route():
         customer_name,
         mobile
     )
+    session.pop("cart", None)
     if app.config.get("DESKTOP_MODE"):
         os.startfile(os.path.abspath(filename))
         return redirect(url_for("billing"))
