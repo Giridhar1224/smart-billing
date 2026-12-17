@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from invoice import generate_invoice
 import os
 import sys
-import flask import session, flash
+from flask import session, flash
 from werkzeug.security import generate_password_hash,check_password_hash
 if getattr(sys, 'frozen', False):
     BASE_DIR = os.path.dirname(sys.executable)
