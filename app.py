@@ -37,6 +37,16 @@ class Shop(db.Model):
     id = db.Column(db.Integer, primary_key=True)
     shop_name = db.Column(db.String(150), nullable=False)
     owner_id = db.Column(db.Integer, db.ForeignKey("user.id"), nullable=False)
+    from flask import session
+
+def login_required():
+    return "user_id" in session
+
+def get_current_shop():
+    if not login_required():
+        return None
+    user = db.session.get(User, session["user_id"])
+    return user.shop_id if user else None
 @app.route("/")
 def dashboard():
     products = Product.query.all()
