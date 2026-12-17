@@ -128,9 +128,6 @@ def add_to_cart():
 
 with app.app_context():
     db.create_all()
-@app.route("/clear_cart")
-def clear_cart():
-    session.pop("cart", None)
     return redirect(url_for("billing"))
 
 @app.route("/generate_invoice", methods=["POST"])
