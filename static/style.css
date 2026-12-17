@@ -80,3 +80,37 @@ th, td {
 th {
     background: #eff6ff;
 }
+body {
+    background: linear-gradient(135deg, #f1f8e9, #fff8e1);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+}
+
+h1 {
+    color: #247a45;
+    font-size: 30px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    text-shadow: 1px 2px 3px #c5d9c5;
+}
+
+select, input {
+    padding: 10px;
+    border: 1px solid #a5c9a5;
+    border-radius: 7px;
+    background: #ffffff;
+}
+
+button {
+    background: #27834b;
+    color: white;
+    border: none;
+    padding: 10px 16px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #185e35;
+}
