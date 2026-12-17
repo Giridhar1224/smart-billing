@@ -114,3 +114,105 @@ button {
 button:hover {
     background: #185e35;
 }
+/* Billing area styling */
+
+body {
+    background: linear-gradient(135deg, #eef7ed, #fff4df);
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    color: #344b3c;
+}
+
+.panel {
+    background: #ffffff;
+    padding: 22px;
+    margin: 20px 0;
+    border-radius: 14px;
+    box-shadow: 0 4px 15px rgba(40, 90, 55, 0.10);
+    border: 1px solid #dcebdc;
+}
+
+h2 {
+    color: #267447;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+label {
+    font-weight: 600;
+    color: #42634c;
+}
+
+select, input {
+    padding: 11px;
+    border: 1px solid #b8d4bd;
+    border-radius: 8px;
+    background: #fafffa;
+    outline: none;
+}
+
+select:focus, input:focus {
+    border-color: #27834b;
+    box-shadow: 0 0 5px #b8dcbf;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+    background: #ffffff;
+}
+
+th {
+    background: #e2f1e4;
+    color: #24663c;
+    padding: 13px;
+    text-align: left;
+}
+
+td {
+    padding: 13px;
+    border-bottom: 1px solid #e5eee5;
+}
+
+.bill-summary {
+    background: #f0f8ed;
+    padding: 18px;
+    border-radius: 10px;
+}
+
+.bill-summary h2 {
+    color: #267447;
+}
+
+button {
+    background: #27834b;
+    color: white;
+    border: none;
+    padding: 11px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #185e35;
+}
+
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+
+    table {
+        font-size: 13px;
+    }
+
+    td, th {
+        padding: 8px;
+    }
+
+    input, select {
+        max-width: 100%;
+    }
+}
