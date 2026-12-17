@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Billing Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="sidebar">
+    <h2>SmartBill</h2>
+    <p>Dashboard</p>
+    <p>Products</p>
+    <p><a href="{{ url_for('billing') }}"
+    style="color: white;">Billing</a></p>
+    <p>Reports</p>
+</div>
+
+<div class="main">
+
+    <h1>Smart Billing System</h1>
+    <p>Welcome to your shop dashboard!</p>
+
+    <div class="cards">
+
+        <div class="card">
+            <h3>Total Products</h3>
+            <h2>{{ total_products }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>Total Stock</h3>
+            <h2>{{ total_stock }}</h2>
+        </div>
+
+        <div class="card">
+            <h3>System Status</h3>
+            <h2>Active</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Add New Product</h2>
+
+        <form action="/add_product" method="POST">
+
+            <input type="text" name="name"
+                   placeholder="Product Name" required>
+
+            <input type="number" name="price"
+                   placeholder="Price" min="0" step="0.01" required>
+
+            <input type="number" name="stock"
+                   placeholder="Stock Quantity" min="0" required>
+
+            <button type="submit">Add Product</button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h2>Product Inventory</h2>
+
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Action</th>
+            </tr>
+
+            {% for product in products %}
+            <tr>
+                <td>{{ product.id }}</td>
+                <td>{{ product.name }}</td>
+                <td>₹{{ "%.2f"|format(product.price) }}</td>
+                <td>{{ product.stock }}</td>
+                <td>
+                    <a href="/delete/{{ product.id }}"
+                       onclick="return confirm('Delete product?')">
+                       Delete
+                    </a>
+                </td>
+            </tr>
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+</div>
+
+</body>
+</html>
