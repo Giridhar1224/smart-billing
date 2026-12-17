@@ -72,7 +72,6 @@ def delete_product(id):
 def billing():
 
     products = Product.query.all()
-    session.pop("cart" ,None)
     cart = session.get("cart", {})
     cart_items = []
     subtotal = 0
