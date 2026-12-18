@@ -3,7 +3,7 @@ from flask_sqlalchemy import SQLAlchemy
 from invoice import generate_invoice
 import os
 import sys
-from flask import session, flash
+from flask import response, session, flash
 from werkzeug.security import generate_password_hash,check_password_hash
 if getattr(sys, 'frozen', False):
     BASE_DIR = os.path.dirname(sys.executable)
@@ -47,6 +47,18 @@ def get_current_shop():
         return None
     user = db.session.get(User, session["user_id"])
     return user.shop_id if user else None
+@app.route("/robots.txt")
+def robots():
+    rules = """
+User-agent: *
+Allow: /
+Disallow: /billing
+Disallow: /add_product
+Disallow: /add_to_cart
+Disallow: /generate_invoice
+Disallow: /reset_cart
+"""
+    return Response(rules, mimetype="text/plain")
 @app.route("/")
 def dashboard():
     products = Product.query.all()
